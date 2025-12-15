@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 尾牙抽獎流程策略規劃 (Ver 6.4)</title>
+    
+    <!-- 引入 Tailwind CSS 進行快速排版 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f9fafb; /* gray-50 */
+        }
+        .stage-content {
+            display: none;
+            transition: all 0.3s ease-in-out;
+        }
+        .stage-content.active {
+            display: block;
+            animation: fadeInDown 0.3s ease-out forwards;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 增加字體大小以符合簡報需求 */
+        .text-lg-plus { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-xl-plus { font-size: 1.5rem; line-height: 2rem; }
+        .text-2xl-plus { font-size: 1.75rem; line-height: 2.25rem; }
+    </style>
+</head>
+<body class="text-gray-800 pb-20">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-10 px-8 shadow-lg">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-4">
+                <span class="bg-yellow-500 text-slate-900 px-4 py-1 rounded-full font-bold text-base tracking-wide">
+                    財會資訊部提案
+                </span>
+                <span class="text-slate-400 text-base flex items-center gap-1">
+                    <i data-lucide="clock" class="w-4 h-4"></i> 更新日期：2025.12.15
+                </span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight leading-tight">
+                2025 尾牙抽獎流程規劃
+            </h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 -mt-10 relative z-10">
+
+        <!-- 人力配置區塊 -->
+        <section class="mb-12 bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
+            <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3 mb-8 border-l-8 border-slate-900 pl-4">
+                <i data-lucide="users" class="text-slate-600 w-8 h-8"></i>
+                6人小組職責分配表 (均衡版)
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- 主持人組 -->
+                <div class="rounded-xl p-6 border border-purple-200 bg-purple-50 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+                            <i data-lucide="mic" class="w-8 h-8 text-purple-600"></i>
+                        </div>
+                        <span class="bg-slate-100 px-4 py-1 rounded-full text-base font-bold border border-slate-200 text-slate-700">
+                            2 人
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-2xl text-slate-800 mb-2">主持人組</h3>
+                    <p class="text-lg text-slate-600 mb-4 font-medium">場控核心</p>
+                    <ul class="text-base space-y-2 text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            主持人：負責唱名、維持全場熱度
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            副手/司儀：遞麥克風、引導「單號找A、雙號找B」
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 兌獎 A 組 -->
+                <div class="rounded-xl p-6 border border-blue-200 bg-blue-50 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+                            <i data-lucide="trending-up" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <span class="bg-slate-100 px-4 py-1 rounded-full text-base font-bold border border-slate-200 text-slate-700">
+                            2 人
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-2xl text-slate-800 mb-2">兌獎 A 組</h3>
+                    <p class="text-lg text-slate-600 mb-4 font-medium">負責：1, 2, 4, 6, 廠商(前15)</p>
+                    <ul class="text-base space-y-2 text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            現金/禮券：6獎(3000)、廠商01-15
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            實體/大獎：4獎(AirPods)、2獎(Switch)、1獎(iPhone)
+                        </li>
+                        <li class="flex items-start gap-2 text-blue-800 font-bold">
+                            <span class="mt-2 w-2 h-2 bg-blue-600 rounded-full flex-shrink-0"></span>
+                            重點：需處理 1獎 iPhone 的稅務簽單
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 兌獎 B 組 -->
+                <div class="rounded-xl p-6 border border-orange-200 bg-orange-50 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="p-3 bg-white rounded-lg shadow-sm border border-gray-100">
+                            <i data-lucide="award" class="w-8 h-8 text-orange-600"></i>
+                        </div>
+                        <span class="bg-slate-100 px-4 py-1 rounded-full text-base font-bold border border-slate-200 text-slate-700">
+                            2 人
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-2xl text-slate-800 mb-2">兌獎 B 組</h3>
+                    <p class="text-lg text-slate-600 mb-4 font-medium">負責：3, 5, 7, 廠商(後15)</p>
+                    <ul class="text-base space-y-2 text-slate-700">
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            現金/禮券：7獎(2000)、5獎(5000)、廠商16-30
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <span class="mt-2 w-2 h-2 bg-slate-400 rounded-full flex-shrink-0"></span>
+                            實體/大獎：3獎(iPad)
+                        </li>
+                        <li class="flex items-start gap-2 text-orange-800 font-bold">
+                            <span class="mt-2 w-2 h-2 bg-orange-600 rounded-full flex-shrink-0"></span>
+                            重點：需兼任電腦操作 (不離座)
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 流程主體 -->
+        <section class="space-y-6">
+            <h2 class="text-3xl font-bold text-slate-800 flex items-center gap-3 mb-6 border-l-8 border-slate-900 pl-4">
+                <i data-lucide="mic" class="text-slate-600 w-8 h-8"></i>
+                流程執行細節
+            </h2>
+
+            <!-- 第一階段 -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-transparent hover:border-gray-200 transition-all overflow-hidden cursor-pointer group" onclick="toggleStage(1)">
+                <div class="p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="p-4 rounded-2xl bg-blue-600 text-white shadow-lg shrink-0">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <h3 class="text-2xl font-bold text-slate-800">第一階段：暖場快刷</h3>
+                            <span class="px-4 py-1 rounded-full text-base font-bold bg-blue-50 text-slate-700 border border-blue-200">
+                                預估: 3 分鐘
+                            </span>
+                        </div>
+                        <div class="text-lg text-slate-500 font-medium">
+                            <i data-lucide="users" class="inline w-4 h-4 mr-1"></i>
+                            A組(發6獎) + B組(發7獎)
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-2 text-slate-400 group-hover:text-slate-600">
+                        <span class="text-lg font-bold toggle-text" id="toggle-text-1">展開清單</span>
+                        <i data-lucide="chevron-down" id="icon-1"></i>
+                    </div>
+                </div>
+                <!-- 展開內容 -->
+                <div id="stage-content-1" class="stage-content border-t border-gray-100 bg-gray-50 p-6 md:p-8">
+                    <div class="w-full">
+                        <h4 class="text-xl font-bold text-slate-700 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-6 h-6"></i> 獎項分配
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">6獎 (現金 3,000)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">21 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">A組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">7獎 (現金 2,000)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">6 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">B組 領取</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二階段 -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-transparent hover:border-gray-200 transition-all overflow-hidden cursor-pointer group" onclick="toggleStage(2)">
+                <div class="p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="p-4 rounded-2xl bg-indigo-600 text-white shadow-lg shrink-0">
+                        <i data-lucide="briefcase" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <h3 class="text-2xl font-bold text-slate-800">第二階段：廠商與中獎</h3>
+                            <span class="px-4 py-1 rounded-full text-base font-bold bg-indigo-50 text-slate-700 border border-indigo-200">
+                                預估: 10 分鐘
+                            </span>
+                        </div>
+                        <div class="text-lg text-slate-500 font-medium">
+                            <i data-lucide="users" class="inline w-4 h-4 mr-1"></i>
+                            雙邊同時運作 (負載平衡)
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-2 text-slate-400 group-hover:text-slate-600">
+                        <span class="text-lg font-bold toggle-text" id="toggle-text-2">展開清單</span>
+                        <i data-lucide="chevron-down" id="icon-2"></i>
+                    </div>
+                </div>
+                <!-- 展開內容 -->
+                <div id="stage-content-2" class="stage-content border-t border-gray-100 bg-gray-50 p-6 md:p-8">
+                    <div class="w-full">
+                        <h4 class="text-xl font-bold text-slate-700 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-6 h-6"></i> 獎項分配
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">廠商贊助 01~15 (前15名)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">15 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">A組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">廠商贊助 16~30 (後15名)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">15 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">B組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">5獎 (現金 5,000)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">15 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">B組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">4獎 (AirPods Pro 3)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">9 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">A組 領取 (實體)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第三階段 -->
+            <div class="bg-white rounded-2xl shadow-sm border-2 border-transparent hover:border-gray-200 transition-all overflow-hidden cursor-pointer group" onclick="toggleStage(3)">
+                <div class="p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start md:items-center">
+                    <div class="p-4 rounded-2xl bg-red-600 text-white shadow-lg shrink-0">
+                        <i data-lucide="award" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <h3 class="text-2xl font-bold text-slate-800">第三階段：榮耀與至尊</h3>
+                            <span class="px-4 py-1 rounded-full text-base font-bold bg-red-50 text-slate-700 border border-red-200">
+                                預估: 18 分鐘
+                            </span>
+                        </div>
+                        <div class="text-lg text-slate-500 font-medium">
+                            <i data-lucide="users" class="inline w-4 h-4 mr-1"></i>
+                            A組(iPhone稅務) + B組(iPad搬運)
+                        </div>
+                    </div>
+                    <div class="hidden md:flex items-center gap-2 text-slate-400 group-hover:text-slate-600">
+                        <span class="text-lg font-bold toggle-text" id="toggle-text-3">展開清單</span>
+                        <i data-lucide="chevron-down" id="icon-3"></i>
+                    </div>
+                </div>
+                <!-- 展開內容 -->
+                <div id="stage-content-3" class="stage-content border-t border-gray-100 bg-gray-50 p-6 md:p-8">
+                    <div class="w-full">
+                        <h4 class="text-xl font-bold text-slate-700 mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-6 h-6"></i> 獎項分配
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">3獎 (iPad 第11代)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">8 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">B組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-gray-200 flex justify-between items-center shadow-sm">
+                                <span class="font-bold text-slate-800 text-xl">2獎 (Switch 2 主機組合)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-blue-600">1 名</span>
+                                    <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded">A組 領取</span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg border border-red-200 flex justify-between items-center shadow-md bg-red-50">
+                                <span class="font-bold text-slate-900 text-xl">1獎 (iPhone 17 Pro)</span>
+                                <div class="text-right">
+                                    <span class="block font-mono text-2xl font-bold text-red-600">3 名</span>
+                                    <span class="text-sm text-red-700 font-bold bg-white border border-red-200 px-2 py-0.5 rounded">A組 領取 (現場扣稅)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // 收合功能
+        function toggleStage(id) {
+            const content = document.getElementById(`stage-content-${id}`);
+            const text = document.getElementById(`toggle-text-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            
+            // 關閉其他已展開的項目 (Optional: 如果希望一次只展開一個，可保留這段)
+            // document.querySelectorAll('.stage-content').forEach(el => {
+            //     if(el.id !== `stage-content-${id}`) {
+            //         el.classList.remove('active');
+            //         // Reset texts/icons...
+            //     }
+            // });
+
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                text.textContent = "展開清單";
+                icon.setAttribute('data-lucide', 'chevron-down');
+            } else {
+                content.classList.add('active');
+                text.textContent = "收合清單";
+                icon.setAttribute('data-lucide', 'chevron-up');
+            }
+            
+            // 重新渲染被改變的 icon
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
